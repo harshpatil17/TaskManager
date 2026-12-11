@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="DARK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager — CPU &amp; Auto-Termination</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-pulse" aria-hidden="true"></span>
+        <div>
+          <h1 id="top-title" class="top-title">Task Manager</h1>
+          <p id="top-subtitle" class="top-subtitle">Per-process CPU &amp; automatic termination</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="theme-toggle-btn" class="btn btn-tonal" type="button">Light Mode</button>
+        <button id="refresh-btn" class="btn btn-tonal" type="button">Refresh</button>
+        <button id="new-rule-btn" class="btn btn-primary" type="button">+ Auto-Rule</button>
+      </div>
+    </header>
+
+    <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+    <main id="main-content" class="main-content">
+      <div class="empty-box">
+        <div class="spinner"></div>
+        <p class="muted">Sampling processes &amp; CPU utilization...</p>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Task Manager Tabs">
+      <button class="nav-item active" data-tab="processes" type="button">
+        <span>Processes</span>
+      </button>
+      <button class="nav-item" data-tab="rules" type="button">
+        <span>Auto-Rules</span>
+      </button>
+      <button class="nav-item" data-tab="logs" type="button">
+        <span>Activity Log</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Auto-Rule Modal -->
+  <div id="rule-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rule-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="rule-modal-title">Auto-Terminate Rule</h2>
+        <button id="rule-modal-close" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="rule-form" novalidate>
+        <div class="field">
+          <label for="rule-target-input">Target Process / Package Name *</label>
+          <input id="rule-target-input" type="text" placeholder="e.g. python.exe or com.video.streambox" required />
+          <p id="rule-target-error" class="field-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="rule-label-input">Display Name (optional)</label>
+          <input id="rule-label-input" type="text" placeholder="Friendly label" />
+        </div>
+
+        <div class="field">
+          <span class="field-label">Trigger Condition</span>
+          <div id="condition-chips" class="chip-group">
+            <button type="button" class="chip selected" data-cond="CPU_THRESHOLD">CPU exceeds limit</button>
+            <button type="button" class="chip" data-cond="SCHEDULED_INTERVAL">Periodic interval</button>
+            <button type="button" class="chip" data-cond="BACKGROUND_IDLE">Whenever in background</button>
+          </div>
+        </div>
+
+        <div id="cpu-limit-group" class="field">
+          <label for="rule-cpu-slider">Terminate when CPU &gt;= <strong id="rule-cpu-value">35%</strong></label>
+          <input id="rule-cpu-slider" type="range" min="2" max="95" value="35" />
+        </div>
+
+        <div id="interval-group" class="field hidden">
+          <span class="field-label">Terminate every</span>
+          <div id="interval-chips" class="chip-group">
+            <button type="button" class="chip" data-interval="1">1 min</button>
+            <button type="button" class="chip selected" data-interval="5">5 min</button>
+            <button type="button" class="chip" data-interval="15">15 min</button>
+            <button type="button" class="chip" data-interval="30">30 min</button>
+          </div>
+        </div>
+
+        <p id="idle-note" class="muted small hidden">
+          Automatically terminates this process whenever its importance state is Background or Cached.
+        </p>
+
+        <div class="modal-footer">
+          <button id="rule-cancel-btn" class="btn btn-tonal" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Rule</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Terminate Confirmation Modal -->
+  <div id="kill-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="kill-modal-title">
+    <div class="modal-card modal-sm">
+      <h2 id="kill-modal-title">Terminate process?</h2>
+      <p id="kill-modal-desc" class="muted"></p>
+      <div class="modal-footer">
+        <button id="kill-cancel-btn" class="btn btn-tonal" type="button">Cancel</button>
+        <button id="kill-confirm-btn" class="btn btn-danger" type="button">End Task</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
