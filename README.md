@@ -52,7 +52,7 @@ Task Manager 2/
     └── test_web_server.py
 ```
 
-## Run Live
+## Run Live Locally (Full PC + ADB + Demo)
 
 ```powershell
 cd "c:\Users\harsh\OneDrive\Desktop\Desktop\Task Manager 2"
@@ -60,6 +60,15 @@ python main.py
 ```
 
 Opens automatically in your browser on `http://127.0.0.1:8765` (use `python main.py --no-browser` to start without opening a tab).
+
+## Host Directly on GitHub Pages (Static Demo)
+
+The `docs/` folder contains a standalone browser version of the Android CPU simulation, auto-termination rule engine, and `localStorage` activity log so the UI can be hosted directly from GitHub Pages:
+
+1. Push the `docs/` folder to your `main` branch.
+2. On GitHub, open **Settings → Pages**.
+3. Under **Build and deployment**, set **Source** to **Deploy from a branch**, select branch **`main`** and folder **`/docs`**, then click **Save**.
+4. Your live demo will be available at `https://harshpatil17.github.io/TaskManager/`.
 
 ## Run Unit Tests
 
